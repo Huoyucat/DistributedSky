@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        maven { name = "AliyunPublic"; url = "https://maven.aliyun.com/repository/public/" }
+        maven { name = "AliyunGradlePlugin"; url = "https://maven.aliyun.com/repository/gradle-plugin/" }
+        maven { name = "Fabric"; url = "https://maven.fabricmc.net/" }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven { name = "AliyunPublic"; url = "https://maven.aliyun.com/repository/public/" }
+        maven { name = "AliyunCentral"; url = "https://maven.aliyun.com/repository/central/" }
+        maven { name = "Fabric"; url = "https://maven.fabricmc.net/" }
+        mavenCentral()
+    }
+}
+
+rootProject.name = "DistributedSky"
+include("common", "central", "worker")

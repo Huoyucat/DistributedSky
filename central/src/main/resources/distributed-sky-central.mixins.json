@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "io.github.huoyucat.distributedsky.central.mixin",
+  "mixins": [
+    "ChunkMapAccessor",
+    "EntityMixin",
+    "EntityStorageAccessor",
+    "IOWorkerAccessor",
+    "PersistentEntitySectionManagerAccessor",
+    "PlayerListMixin",
+    "RegionFileStorageAccessor",
+    "SectionStorageAccessor",
+    "ServerChunkCacheInvoker",
+    "ServerChunkCacheMixin",
+    "ServerGamePacketListenerImplMixin",
+    "ServerLevelAccessor",
+    "ServerLevelMixin",
+    "ServerLoginPacketListenerAccessor",
+    "ServerPlayerMixin",
+    "SimpleRegionStorageAccessor",
+    "TicketStorageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

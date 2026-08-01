@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "io.github.huoyucat.distributedsky.worker.mixin",
+  "mixins": [
+    "ChunkMapMixin",
+    "EntityMixin",
+    "EntityStorageMixin",
+    "LevelMixin",
+    "MinecraftServerMixin",
+    "PlayerListMixin",
+    "SectionStorageMixin",
+    "ServerChunkCacheMixin",
+    "ServerLevelMixin",
+    "TicketStorageMixin",
+    "WorkerEntityStorageAccessor",
+    "WorkerPersistentEntitySectionManagerAccessor",
+    "WorkerSectionStorageAccessor",
+    "WorkerSectionStorageStateAccessor",
+    "WorkerServerLevelAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

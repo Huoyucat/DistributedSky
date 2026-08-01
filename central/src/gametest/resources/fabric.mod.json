@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "distributed-sky-gametest",
+  "version": "0.3.0",
+  "name": "DistributedSky Server GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.huoyucat.distributedsky.gametest.FurnaceGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "fabric-gametest-api-v1": "*",
+    "distributed-sky-central": "0.3.0"
+  }
+}

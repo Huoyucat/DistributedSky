@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>DistributedSky Edge Control Center</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <h1>DistributedSky Edge Control Center</h1>
+    <span class="tagline">分布式边缘计算 · Central 权威验证与持久化</span>
+  </div>
+  <div class="kpis" id="kpis">
+    <div class="kpi"><span class="kpi-label">Central</span><span class="kpi-val" id="kpi-central">--</span></div>
+    <div class="kpi"><span class="kpi-label">世界 UUID</span><span class="kpi-val mono" id="kpi-world">--</span></div>
+    <div class="kpi"><span class="kpi-label">游戏端口</span><span class="kpi-val mono" id="kpi-game">--</span></div>
+    <div class="kpi"><span class="kpi-label">mTLS 端口</span><span class="kpi-val mono" id="kpi-mtls">--</span></div>
+    <div class="kpi"><span class="kpi-label">Worker 在线</span><span class="kpi-val" id="kpi-workers">--/3</span></div>
+    <div class="kpi"><span class="kpi-label">总逻辑 TPS</span><span class="kpi-val" id="kpi-tps">--</span></div>
+    <div class="kpi"><span class="kpi-label">总帧吞吐</span><span class="kpi-val" id="kpi-frames">--</span></div>
+    <div class="kpi"><span class="kpi-label">在线玩家</span><span class="kpi-val" id="kpi-players">--</span></div>
+    <div class="kpi"><span class="kpi-label">系统告警</span><span class="kpi-val" id="kpi-alerts">--</span></div>
+  </div>
+  <div class="auth">
+    <input id="token" type="password" placeholder="粘贴 DSKY_DASHBOARD_TOKEN" autocomplete="off" />
+    <span class="auth-state" id="auth-state">未鉴权</span>
+  </div>
+  <div class="global-controls">
+    <button id="restart-all" class="btn danger">全体重启</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="topology">
+    <svg id="topo" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" aria-label="架构拓扑"></svg>
+    <p class="topo-note">计算分布式，状态由 Central 权威提交</p>
+  </section>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="bottom">
+    <div class="panel timeline">
+      <h2>事件时间线</h2>
+      <ul id="timeline"></ul>
+    </div>
+    <div class="panel demo">
+      <h2>故障隔离演示</h2>
+      <p class="muted">暂停一台 Worker 1–8 秒（SIGSTOP），其余继续运行；后端自动恢复即使浏览器关闭。</p>
+      <div class="demo-row">
+        <label>目标 Worker
+          <select id="demo-worker">
+            <option value="worker-a">worker-a</option>
+            <option value="worker-b" selected>worker-b</option>
+            <option value="worker-c">worker-c</option>
+          </select>
+        </label>
+        <label>暂停秒数
+          <input id="demo-seconds" type="number" min="1" max="8" value="5" />
+        </label>
+        <button id="demo-run" class="btn danger">开始故障隔离</button>
+        <span class="countdown" id="countdown"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>无外部网络依赖 · SSE 实时推送 · 控制接口需 Token</span>
+  <span id="foot-status">正在连接…</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

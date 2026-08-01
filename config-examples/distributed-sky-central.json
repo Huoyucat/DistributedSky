@@ -1,0 +1,19 @@
+{
+  "networkEnabled": true,
+  "listenHost": "0.0.0.0",
+  "listenPort": 25570,
+  "keyStorePath": "config/dsky-central-identity.p12",
+  "keyStorePasswordEnv": "DSKY_CENTRAL_KEYSTORE_PASSWORD",
+  "trustStorePath": "config/dsky-worker-ca.p12",
+  "trustStorePasswordEnv": "DSKY_CENTRAL_TRUSTSTORE_PASSWORD",
+  "frameTicks": 1,
+  "haloRadius": 2,
+  "leaseTtlSeconds": 30,
+  "heartbeatSeconds": 5,
+  "leaseRenewSeconds": 10,
+  "leaseStartGuardSeconds": 10,
+  "snapshotEveryFrames": 12000,
+  "snapshotMaxDeltaBytes": 67108864,
+  "blockPlayersFromFrozenHalo": true,
+  "createWriteAheadLogs": true
+}

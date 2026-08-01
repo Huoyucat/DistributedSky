@@ -1,0 +1,12 @@
+{
+  "name": "distributedsky-dashboard",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "DistributedSky Edge Control Center — offline dashboard, zero npm deps.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

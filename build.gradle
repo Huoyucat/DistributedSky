@@ -1,0 +1,39 @@
+plugins {
+    id "base"
+    id "net.fabricmc.fabric-loom" version "${loom_version}" apply false
+}
+
+allprojects {
+    group = project.maven_group
+    version = project.mod_version
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 25
+        options.encoding = "UTF-8"
+        options.compilerArgs.addAll(["-Xlint:all", "-Xlint:-processing"])
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        testLogging {
+            events "passed", "skipped", "failed"
+            exceptionFormat "full"
+        }
+    }
+}
+
+tasks.register("headlessIntegrationTest", Exec) {
+    group = "verification"
+    description = "Runs Central plus three mTLS Dedicated Server Workers."
+    dependsOn(
+            ":central:build",
+            ":central:lanTestJar",
+            ":worker:build",
+            ":central:writeIntegrationClasspath",
+            ":worker:writeIntegrationClasspath"
+    )
+    environment("DSKY_SKIP_INTEGRATION_BUILD", "true")
+    commandLine("bash", "${rootDir}/scripts/headless-integration-test.sh")
+}

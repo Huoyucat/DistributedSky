@@ -1,0 +1,17 @@
+{
+  "networkEnabled": true,
+  "workerId": "worker-b",
+  "centralHost": "central.example.net",
+  "centralPort": 25570,
+  "keyStorePath": "config/dsky-worker-b-identity.p12",
+  "keyStorePasswordEnv": "DSKY_WORKER_KEYSTORE_PASSWORD",
+  "trustStorePath": "config/dsky-central-ca.p12",
+  "trustStorePasswordEnv": "DSKY_WORKER_TRUSTSTORE_PASSWORD",
+  "bootstrapWaitSeconds": 180,
+  "autoShutdown": true,
+  "frameTicks": 1,
+  "haloRadius": 2,
+  "disableNether": true,
+  "disableEnd": true,
+  "rejectPlayerLogins": true
+}

@@ -1,0 +1,97 @@
+plugins {
+    id "net.fabricmc.fabric-loom"
+}
+
+base {
+    archivesName = "distributed-sky-central"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+sourceSets.main.java.srcDir(rootProject.file("minecraft-shared/src/main/java"))
+
+sourceSets {
+    lanTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
+loom {
+    mods {
+        "distributed-sky-central" {
+            sourceSet sourceSets.main
+        }
+    }
+    runs {
+        centralServer {
+            server()
+            name = "DistributedSky Central"
+            runDir = project.findProperty("dskyCentralRunDir") ?: "../run-central"
+            ideConfigGenerated = true
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "distributed-sky-gametest"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation project(":common")
+
+    testImplementation platform("org.junit:junit-bom:5.12.2")
+    testImplementation "org.junit.jupiter:junit-jupiter-api"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+processResources {
+    inputs.property("version", project.version)
+    filesMatching("fabric.mod.json") {
+        expand("version": project.version)
+    }
+}
+
+tasks.named("jar", Jar) {
+    dependsOn(":common:classes")
+    from(project(":common").sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveFileName = "distributed-sky-central-${project.version}.jar"
+}
+
+tasks.register("writeIntegrationClasspath") {
+    group = "verification"
+    description = "Writes the resolved Dedicated Server classpath for the headless integration test."
+    dependsOn(tasks.named("classes"))
+    def outputFile = layout.buildDirectory.file("integration/classpath.txt")
+    inputs.files(sourceSets.main.runtimeClasspath)
+    outputs.file(outputFile)
+    doLast {
+        outputFile.get().asFile.withWriter("UTF-8") {
+            it.write(sourceSets.main.runtimeClasspath.asPath)
+        }
+    }
+}
+
+tasks.register("lanTestJar", Jar) {
+    group = "verification"
+    description = "Builds the test-only original-protocol LAN client driver."
+    dependsOn(tasks.named("lanTestClasses"))
+    from(sourceSets.lanTest.output)
+    archiveFileName = "distributed-sky-lan-test-driver-${project.version}.jar"
+}
